@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Origen Café: café especial colombiano directo de pequeños productores.">
+  <title>Origen Café – Café especial de origen</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="encabezado" id="encabezado">
+    <div class="encabezado__contenedor">
+      <a class="encabezado__marca" href="#inicio">
+        <span class="encabezado__logo" aria-hidden="true">☕</span> Origen Café
+      </a>
+      <button class="encabezado__menu-boton" id="menu-boton" aria-expanded="false" aria-controls="menu">
+        <span class="encabezado__menu-icono" aria-hidden="true"></span>
+        <span class="visualmente-oculto">Abrir menú</span>
+      </button>
+      <nav class="menu" id="menu" aria-label="Menú principal">
+        <ul class="menu__lista">
+          <li><a class="menu__enlace" href="#catalogo">Catálogo</a></li>
+          <li><a class="menu__enlace" href="#pedido">Pedido</a></li>
+          <li><a class="menu__enlace" href="#estadisticas">Estadísticas</a></li>
+          <li><a class="menu__enlace" href="#contacto">Contacto</a></li>
+          <li>
+            <a class="menu__enlace menu__enlace--carrito" href="#pedido">
+              Carrito <span class="insignia" id="insignia-carrito">0</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== INICIO ===================== -->
+    <section class="portada" id="inicio">
+      <div class="portada__contenido aparecer">
+        <p class="portada__antetitulo">Café especial colombiano</p>
+        <h1 class="portada__titulo">Del cafetal a tu taza, sin intermediarios</h1>
+        <p class="portada__texto">
+          Compra lotes de pequeños productores del Huila, Nariño, Cauca y Tolima. Conoce de dónde viene
+          cada café, cómo se procesó y qué perfil de taza tiene antes de pedirlo.
+        </p>
+        <a class="boton boton--grande" href="#catalogo">Ver los lotes</a>
+      </div>
+      <ul class="cifras aparecer">
+        <li class="cifras__item"><strong class="cifras__numero">8</strong> lotes disponibles</li>
+        <li class="cifras__item"><strong class="cifras__numero">4</strong> regiones cafeteras</li>
+        <li class="cifras__item"><strong class="cifras__numero">84+</strong> puntos SCA</li>
+      </ul>
+    </section>
+
+    <section class="seccion seccion--clara" aria-labelledby="como-titulo">
+      <h2 class="seccion__titulo aparecer" id="como-titulo">¿Cómo funciona?</h2>
+      <ol class="pasos aparecer">
+        <li class="pasos__item"><strong>Elige un lote</strong> en el catálogo y revisa su ficha de trazabilidad.</li>
+        <li class="pasos__item"><strong>Agrégalo al carrito</strong> y escoge si lo quieres en grano o molido.</li>
+        <li class="pasos__item"><strong>Cotiza el envío</strong> a tu ciudad; desde 10 libras tienes descuento.</li>
+        <li class="pasos__item"><strong>Confirma el pedido</strong> y el productor lo despacha directamente.</li>
+      </ol>
+    </section>
+
+    <!-- ===================== CATÁLOGO ===================== -->
+    <section class="seccion" id="catalogo" aria-labelledby="catalogo-titulo">
+      <h2 class="seccion__titulo aparecer" id="catalogo-titulo">Catálogo de lotes</h2>
+      <form class="filtros aparecer" id="form-filtros" role="search">
+        <div class="campo">
+          <label class="campo__etiqueta" for="filtro-texto">Buscar</label>
+          <input class="campo__control" id="filtro-texto" type="search" placeholder="Variedad, municipio, notas…">
+        </div>
+        <div class="campo">
+          <label class="campo__etiqueta" for="filtro-region">Región</label>
+          <select class="campo__control" id="filtro-region">
+            <option value="">Todas</option>
+            <option>Huila</option><option>Nariño</option><option>Cauca</option><option>Tolima</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label class="campo__etiqueta" for="filtro-proceso">Proceso</label>
+          <select class="campo__control" id="filtro-proceso">
+            <option value="">Todos</option>
+            <option>Lavado</option><option>Honey</option><option>Natural</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label class="campo__etiqueta" for="filtro-puntaje">Puntaje mínimo: <span id="valor-puntaje">84</span></label>
+          <input class="campo__control campo__control--rango" id="filtro-puntaje" type="range" min="84" max="89" step="0.5" value="84">
+        </div>
+      </form>
+      <p class="catalogo__conteo" id="catalogo-conteo" aria-live="polite"></p>
+      <div class="catalogo" id="catalogo-lista"></div>
+    </section>
+
+    <!-- ===================== PEDIDO ===================== -->
+    <section class="seccion seccion--clara" id="pedido" aria-labelledby="pedido-titulo">
+      <h2 class="seccion__titulo aparecer" id="pedido-titulo">Tu pedido</h2>
+      <div class="pedido">
+        <div class="tarjeta pedido__carrito">
+          <h3 class="tarjeta__titulo">Carrito</h3>
+          <div id="carrito-lista"></div>
+          <div class="campo campo--linea">
+            <input id="opcion-molido" type="checkbox">
+            <label for="opcion-molido">Molerlo antes de enviar (+$1.500 por libra)</label>
+          </div>
+          <div class="campo">
+            <label class="campo__etiqueta" for="opcion-ciudad">Ciudad de destino</label>
+            <select class="campo__control" id="opcion-ciudad">
+              <option value="">Seleccione una ciudad</option>
+            </select>
+          </div>
+          <dl class="totales" id="totales"></dl>
+        </div>
+
+        <form class="tarjeta pedido__formulario" id="form-pedido" novalidate>
+          <h3 class="tarjeta__titulo">Datos de entrega</h3>
+          <div class="campo">
+            <label class="campo__etiqueta" for="pedido-nombre">Nombre completo</label>
+            <input class="campo__control" id="pedido-nombre" type="text" autocomplete="name">
+            <p class="campo__mensaje" id="mensaje-pedido-nombre" aria-live="polite"></p>
+          </div>
+          <div class="campo">
+            <label class="campo__etiqueta" for="pedido-correo">Correo electrónico</label>
+            <input class="campo__control" id="pedido-correo" type="email" autocomplete="email">
+            <p class="campo__mensaje" id="mensaje-pedido-correo" aria-live="polite"></p>
+          </div>
+          <div class="campo">
+            <label class="campo__etiqueta" for="pedido-telefono">Teléfono</label>
+            <input class="campo__control" id="pedido-telefono" type="tel" autocomplete="tel">
+            <p class="campo__mensaje" id="mensaje-pedido-telefono" aria-live="polite"></p>
+          </div>
+          <div class="campo">
+            <label class="campo__etiqueta" for="pedido-direccion">Dirección de entrega</label>
+            <input class="campo__control" id="pedido-direccion" type="text" autocomplete="street-address">
+            <p class="campo__mensaje" id="mensaje-pedido-direccion" aria-live="polite"></p>
+          </div>
+          <button class="boton boton--ancho" type="submit">Confirmar pedido</button>
+          <div class="confirmacion" id="confirmacion" hidden aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===================== ESTADÍSTICAS ===================== -->
+    <section class="seccion" id="estadisticas" aria-labelledby="estadisticas-titulo">
+      <h2 class="seccion__titulo aparecer" id="estadisticas-titulo">Estadísticas del catálogo</h2>
+      <div class="graficos">
+        <figure class="tarjeta grafico aparecer">
+          <figcaption class="tarjeta__titulo">Precio promedio por libra según la región</figcaption>
+          <canvas class="grafico__lienzo" id="grafico-barras" width="560" height="320"
+            role="img" aria-label="Gráfico de barras del precio promedio por región"></canvas>
+        </figure>
+        <figure class="tarjeta grafico aparecer">
+          <figcaption class="tarjeta__titulo">Lotes según el proceso de beneficio</figcaption>
+          <canvas class="grafico__lienzo" id="grafico-torta" width="560" height="320"
+            role="img" aria-label="Gráfico de torta de lotes por proceso"></canvas>
+        </figure>
+      </div>
+      <div class="tarjeta panel aparecer">
+        <h3 class="tarjeta__titulo">Precios por libra de todo el catálogo</h3>
+        <ul class="panel__lista" id="panel-estadisticas"></ul>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACTO ===================== -->
+    <section class="seccion seccion--clara" id="contacto" aria-labelledby="contacto-titulo">
+      <h2 class="seccion__titulo aparecer" id="contacto-titulo">Contacto</h2>
+      <form class="tarjeta contacto aparecer" id="form-contacto" novalidate>
+        <div class="campo">
+          <label class="campo__etiqueta" for="contacto-nombre">Nombre</label>
+          <input class="campo__control" id="contacto-nombre" type="text" autocomplete="name">
+          <p class="campo__mensaje" id="mensaje-contacto-nombre" aria-live="polite"></p>
+        </div>
+        <div class="campo">
+          <label class="campo__etiqueta" for="contacto-correo">Correo electrónico</label>
+          <input class="campo__control" id="contacto-correo" type="email" autocomplete="email">
+          <p class="campo__mensaje" id="mensaje-contacto-correo" aria-live="polite"></p>
+        </div>
+        <div class="campo">
+          <label class="campo__etiqueta" for="contacto-mensaje">Mensaje</label>
+          <textarea class="campo__control" id="contacto-mensaje" rows="4"></textarea>
+          <p class="campo__mensaje" id="mensaje-contacto-mensaje" aria-live="polite"></p>
+        </div>
+        <div class="campo campo--linea">
+          <input id="contacto-suscripcion" type="checkbox">
+          <label for="contacto-suscripcion">Quiero recibir los nuevos lotes por correo</label>
+        </div>
+        <button class="boton boton--ancho" type="submit">Enviar mensaje</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Origen Café · Proyecto del módulo Proceso de Software Personal · Politécnico Grancolombiano · 2026</p>
+    <p class="pie__nota">Productores, precios y tarifas de envío son datos de ejemplo.</p>
+  </footer>
+
+  <!-- Ventana emergente: ficha de trazabilidad -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal__fondo" data-cerrar></div>
+    <div class="modal__caja" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+      <button class="modal__cerrar" data-cerrar aria-label="Cerrar">×</button>
+      <div id="modal-contenido"></div>
+    </div>
+  </div>
+
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <!-- Funciones reutilizadas de los ejercicios -->
+  <script src="../ejercicio1_estadisticas/estadisticas.js"></script>
+  <script src="../ejercicio2_validador/validador.js"></script>
+  <script src="../ejercicio3_cotizador/cotizador.js"></script>
+  <script src="../ejercicio4_perfil_taza/perfil.js"></script>
+  <!-- Portal -->
+  <script src="js/datos.js"></script>
+  <script src="js/logica.js"></script>
+  <script src="js/efectos.js"></script>
+  <script src="js/catalogo.js"></script>
+  <script src="js/carrito.js"></script>
+  <script src="js/graficos.js"></script>
+  <script src="js/contacto.js"></script>
+</body>
+</html>

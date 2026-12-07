@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EJ-03 Cotizador de fletes – Origen Café</title>
+  <link rel="stylesheet" href="../comun/base.css">
+</head>
+<body>
+  <main class="pagina">
+    <header class="pagina__encabezado">
+      <h1 class="pagina__titulo">Cotice su pedido</h1>
+      <p class="pagina__descripcion">Desde 10 libras tiene 5 % de descuento, y desde 20 libras, 10 %.</p>
+    </header>
+    <section>
+      <form id="form-cotizador" novalidate>
+        <div class="formulario__campo">
+          <label class="formulario__etiqueta" for="lote">Lote</label>
+          <select class="formulario__control" id="lote">
+            <option value="">Seleccione un lote</option>
+          </select>
+        </div>
+        <div class="formulario__campo">
+          <label class="formulario__etiqueta" for="libras">Cantidad (libras)</label>
+          <input class="formulario__control" id="libras" type="number" min="1" max="100" step="1" value="2">
+        </div>
+        <div class="formulario__campo">
+          <label class="formulario__etiqueta" for="molido">
+            <input id="molido" type="checkbox"> Molerlo antes de enviar (+$1.500 por libra)
+          </label>
+        </div>
+        <div class="formulario__campo">
+          <label class="formulario__etiqueta" for="ciudad">Ciudad de destino</label>
+          <select class="formulario__control" id="ciudad">
+            <option value="">Seleccione una ciudad</option>
+          </select>
+        </div>
+        <button class="boton" type="submit">Calcular cotización</button>
+      </form>
+      <div id="resultado" class="resultado" hidden aria-live="polite"></div>
+    </section>
+  </main>
+  <script src="cotizador.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

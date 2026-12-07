@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EJ-01 Estadísticas de precios – Origen Café</title>
+  <link rel="stylesheet" href="../comun/base.css">
+</head>
+<body>
+  <main class="pagina">
+    <header class="pagina__encabezado">
+      <h1 class="pagina__titulo">Estadísticas de precios</h1>
+      <p class="pagina__descripcion">Escriba los precios por libra de varios lotes y vea su media, mediana y desviación estándar.</p>
+    </header>
+    <section>
+      <form id="form-estadisticas" novalidate>
+        <div class="formulario__campo">
+          <label class="formulario__etiqueta" for="precios">Precios por libra (COP)</label>
+          <textarea class="formulario__control" id="precios" rows="5"
+            placeholder="28000, 32500, 41000">28000, 32500, 41000, 29500, 36000</textarea>
+        </div>
+        <button class="boton" type="submit">Calcular estadísticas</button>
+      </form>
+      <div id="resultado" class="resultado" hidden aria-live="polite"></div>
+    </section>
+  </main>
+  <script src="estadisticas.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

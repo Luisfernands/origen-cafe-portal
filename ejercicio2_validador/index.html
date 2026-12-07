@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EJ-02 Validador de datos – Origen Café</title>
+  <link rel="stylesheet" href="../comun/base.css">
+</head>
+<body>
+  <main class="pagina">
+    <header class="pagina__encabezado">
+      <h1 class="pagina__titulo">Datos de su pedido</h1>
+      <p class="pagina__descripcion">Cada campo se revisa mientras escribe.</p>
+    </header>
+    <section>
+      <form id="form-pedido" novalidate>
+        <div class="formulario__campo">
+          <label class="formulario__etiqueta" for="correo">Correo electrónico</label>
+          <input class="formulario__control" id="correo" type="email" autocomplete="email">
+          <p class="formulario__mensaje" id="mensaje-correo" aria-live="polite"></p>
+        </div>
+        <div class="formulario__campo">
+          <label class="formulario__etiqueta" for="telefono">Teléfono</label>
+          <input class="formulario__control" id="telefono" type="tel" autocomplete="tel">
+          <p class="formulario__mensaje" id="mensaje-telefono" aria-live="polite"></p>
+        </div>
+        <div class="formulario__campo">
+          <label class="formulario__etiqueta" for="peso">Peso del pedido (kg)</label>
+          <input class="formulario__control" id="peso" type="text" inputmode="decimal">
+          <p class="formulario__mensaje" id="mensaje-peso" aria-live="polite"></p>
+        </div>
+        <button class="boton" type="submit">Guardar datos</button>
+      </form>
+      <div id="resultado" class="resultado" hidden aria-live="polite"></div>
+    </section>
+  </main>
+  <script src="validador.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
