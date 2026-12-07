@@ -237,7 +237,9 @@ h3 {
   padding: 3.5rem var(--espacio) 2.5rem;
   background:
     radial-gradient(circle at 85% 20%, rgba(242, 169, 0, 0.25), transparent 40%),
-    linear-gradient(135deg, #2a1810 0%, #6b3a1f 55%, #a0522d 100%);
+    linear-gradient(135deg, rgba(42, 24, 16, 0.92) 0%, rgba(107, 58, 31, 0.78) 55%, rgba(160, 82, 45, 0.6) 100%),
+    url("../img/fondo-cafetal.jpg") center / cover no-repeat,
+    #2a1810;
   color: #fff;
 }
 
